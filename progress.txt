@@ -1,0 +1,25 @@
+6:23 AM 12/20/2025
+- Melakukan set up environment
+- UI untuk Login & Register page
+ 
+3:11 PM 12/20/2025
+- Membuat path/alamat untuk masing-masing page (kecuali sidebar)
+- Menambahkan link pada bagian bawah login & register
+- Membuat sidebar
+
+5:52 AM 12/22/2025
+- Membuat mainPage dengan sidebarnya
+- Menghubungkan ReactJS dengan NestJS
+- Mengsetup prisma pada NestJS
+- Membuat dan memasukkan table user pada prisma
+
+6:05 AM 12/23/2025
+- Setup Swagger pada main.ts
+- Membuat logic CRUD pada User
+- Menghubungkan service ke controller
+- Endpoint via swagger
+
+11:25 PM 12/24/2025
+- Membuat CreateContentModal
+- Membetulkan CSS Global
+- Memperbagus Layout Page (Bagian Siderbar)

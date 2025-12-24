@@ -1,0 +1,42 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+.regist-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+
+.register-container {
+    width: 300px;
+    border-radius: 10px;
+    background-color: rgb(32, 29, 29);
+    padding: 20px;
+}
+
+.register-container h2 {
+    color: white;
+}
+
+.register-container h5 {
+    color: white;
+    margin-top: 20px;
+    margin-bottom: 0px;
+    font-weight: 500;
+}
+
+.register-container p {
+    margin: 0;
+    padding: 0;
+    color: gray;
+    font-size: 12px;
+}
+.register-container .submit {
+    width: 300px;
+    background-color: rgb(208, 13, 78);
+}
