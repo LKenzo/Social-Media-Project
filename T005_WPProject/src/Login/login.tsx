@@ -1,10 +1,15 @@
+import { useState } from 'react'
 import './login.css'
 import { useNavigate } from 'react-router'
 
 export default function login() {
-    const Navigate = useNavigate() 
+    const Navigate = useNavigate()
+    const [username, setUsername] = useState("")
 
     function goToMain() {
+        
+        localStorage.setItem("User", username) 
+        
         Navigate("/")
     }
 
@@ -14,7 +19,7 @@ export default function login() {
                 <h2>Login</h2>
                 <form action="" method="get" onSubmit={goToMain}>
                     <h5>Username</h5>
-                    <input type="text" placeholder="Enter your username" required/>
+                    <input type="text" placeholder="Enter your username" value={username} required onChange={(e) => setUsername(e.target.value)}/>
                     <h5>Password</h5>
                     <input type="password" placeholder="Enter your password" required/>
                     <br />

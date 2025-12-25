@@ -5,6 +5,7 @@ import Navbar from '../Navigation/sidebar'
 import NavLayout from "../Layout/navLayout"
 import MainPage from "../MainContent/mainPage"
 import CreateModal from "../CreateContent/CreateContentModal"
+import Notifbox from "../NotifBox/notifbox"
 
 const router = createBrowserRouter([
     {
@@ -29,6 +30,10 @@ const router = createBrowserRouter([
     {
         path: "/modal",
         Component: CreateModal
+    },
+    {
+        path: "/notifbox",
+        Component: Notifbox
     }
 ])
 

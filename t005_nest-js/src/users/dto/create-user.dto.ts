@@ -8,6 +8,6 @@ export class CreateUserDto {
   Password: string;
 
   @ApiProperty()
-  AreaID: number;
+  AreaID?: number;
 
 }
