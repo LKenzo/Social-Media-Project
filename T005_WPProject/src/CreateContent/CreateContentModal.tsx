@@ -1,42 +1,65 @@
+import { useState } from 'react'
 import styles from './CreateContentModal.module.css'
-import {X} from 'react-feather'
+import {Image, Video, X} from 'react-feather'
+import { ShowButton } from './ShowButton';
 
-export default function CreateContentModal() {
+type contentProps = {
+    open: boolean;
+    onClose: () => void;
+}
+
+
+export default function CreateContentModal({open, onClose}:contentProps) {
+    
+    const [contentType, setContentType] = useState<'image' | 'video' | null>(null);
+
+    if(!open) return null
     return (
-        <div className="main-container">
-            <div className={styles.contentContainer}>
-                <div className={styles.createContainer}>
-                    <div className={styles.topContainer}>
-                        <h3>Create Content</h3>
+        <div className={styles.contentContainer}>
+            <div className={styles.createContainer}>
+                <div className={styles.topContainer}>
+                    <h3>Create Content</h3>
+                    <button onClick={onClose}>
                         <X/>
-                    </div>
-                    <div className={styles.centerContainer}>
-                        <form action="" method='get'></form>
-                        <h6>Title</h6>
-                        <input type="text" />
-                        <h6>Published At</h6>
-                        <input type="date" />
-                        <h6>Description</h6>
-                        <input type="text" />
-                        <br />
-                        <div className={styles.private}>
-                            <input type="text" />
-                            <input type="radio" />
-                        </div>
-                        <h6>Content Type</h6>
-                        <div className={styles.contentType}>
-                            <input type="button" value="Image" className={styles.imgButton}/>
-                            <input type="button" value="video"className={styles.imgButton}/>
-                        </div>
-                    </div>
-                    <div className={styles.bottomContainer}>
-                        <div className={styles.test}>
-                            <input type="button" value="Cancel" className={styles.submitButton}/>
-                            <input type="button" value="Create Content"className={styles.submitButton}/>
-                        </div>
-                    </div>
-
+                    </button>
                 </div>
+                <div className={styles.centerContainer}>
+                    <form action="" method='get'></form>
+                    <h6>Title</h6>
+                    <input type="text" placeholder="What's your content about?" id={styles.contentTitle}/>
+                    <h6>Published At</h6>
+                    <input type="date" />
+                    <h6>Description</h6>
+                    <input type="text" placeholder="Add more details about your content.." id={styles.contentDesc}/>
+                    <br />
+                    <div className={styles.private}>
+                        <label id={styles.privateLabel} htmlFor="privateContent">Make this Content Private (Only you can see it)</label>
+                        <input type="radio" name='privateContent'id={styles.privateRadio}/>
+                    </div>
+                    <h6>Content Type</h6>
+                    <div className={styles.contentType}>
+                        <button className={styles.imgButton} onClick={() => setContentType('image')}>
+                            <Image /> Image
+                        </button>
+                        <button className={styles.imgButton}onClick={() => setContentType('video')}>
+                            <Video /> Video
+                        </button>
+                    </div>
+                    {contentType !== null &&(
+                        <ShowButton options={contentType} />
+                    )}
+                </div>
+                <div className={styles.bottomContainer}>
+                    <div className={styles.test}>
+                        <button className={styles.submitButton} onClick={onClose}>
+                            Cancel
+                        </button>
+                        <button className={styles.submitButton}>
+                            Create Content
+                        </button>
+                    </div>
+                </div>
+
             </div>
         </div>
     )

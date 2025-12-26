@@ -10,7 +10,7 @@ export default function login() {
         
         localStorage.setItem("User", username) 
         
-        Navigate("/")
+        Navigate("/home")
     }
 
     return (

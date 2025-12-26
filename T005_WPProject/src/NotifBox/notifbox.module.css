@@ -4,6 +4,9 @@
 }
 
 .mainContainer {
+    position:fixed;
+    top: 0;
+    left: 105px;
     display: flex;
     flex-direction: column;
     background-color: black;
@@ -58,37 +61,38 @@
 
 .notifMessage {
     display: flex;
-    height: 100px;
+    height: 1000px;
     border-bottom: gray solid 1px;
 }
 
 .profileContainer {
     box-sizing: border-box;
+    padding-left: 10px;
     padding-top: 10px;
     padding-bottom: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     height: 100%;
-    width: 50px;
+    width: 80px;
 }
 
 .profile {
     border-radius: 100px;
     border: white solid 1px;
-    width: 30px;
-    height: 30px;
+    width: 50px;
+    height: 50px;
 }
 
 .messageContainer {
     box-sizing: border-box;
-    padding-top: 10px;
+    padding-top: 15px;
 
     display: flex;
     flex: 1;
     flex-direction: column;
     height: 100%;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .name {
@@ -97,4 +101,9 @@
 
 .desc {
     color: gray;
+}
+
+.profilePic {
+    width: 50px;
+    border-radius: 100px;   
 }

@@ -1,0 +1,67 @@
+.mainContainer {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    background-color: black;
+
+}
+
+.sidebarSpace {
+    margin-right: 5px;
+    display: flex;
+
+    width: 100px;
+}
+.mainPage {
+    display: flex;
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+    padding: 50px;
+}
+
+.createContainer {
+    display: flex;
+    gap: 50px;
+    flex-direction: column;
+    width: 100vw;
+}
+.navBar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    height: 80;
+    border-bottom: gray solid 1px;
+}
+
+.navButton {
+    border-radius: 0;
+    background-color: transparent;
+    /* border-bottom: salmon solid 1px; */
+}
+
+.contentContainer {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.addButton {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: transparent;
+    width: fit-content;
+}
+
+.createdList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: gray solid 1px;
+    border-radius: 5px;
+    height: 100px;
+    color: gray;
+}

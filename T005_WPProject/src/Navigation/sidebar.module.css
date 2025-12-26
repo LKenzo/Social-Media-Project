@@ -35,8 +35,13 @@
 
 }
 
+.button {
+    background-color: transparent;
+}
+
 .button:hover {
-    color: gray;
+    color: pink;
+    background-color: rgba(220, 20, 60, 0.311);
     cursor: pointer;
 }
 

@@ -28,3 +28,9 @@
 - Menambhakan Notification Box Component
 - Membuat contents controller, service, dto
 - Membetulkan tampilan page Layout
+
+09:59 PM 12/26/2025
+- Menambahkan Create page
+- Membuat mainLayout tidak static (Tombol dapat membuat overlay/navigate)
+- Menambahkan snowflake background
+- Membenarkan + memperbagus beberapa Layout

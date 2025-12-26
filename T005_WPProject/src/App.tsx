@@ -2,6 +2,7 @@
 import { RouterProvider } from 'react-router';
 import router from './route/router.ts';
 import { useState, useEffect} from 'react';
+import Snowfall from 'react-snowfall';
 // import {RouterProvider } from 'react-router'
 // import router from './route/router.ts'
 
@@ -19,6 +20,7 @@ function App() {
   return(
     <>
     {/* <h1>{msg}</h1> */}
+    <Snowfall color='white'/>
     <RouterProvider router={router}/>
     </>
   );

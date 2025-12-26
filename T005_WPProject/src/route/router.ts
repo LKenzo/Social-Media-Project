@@ -4,37 +4,29 @@ import Login from '../Login/login'
 import Navbar from '../Navigation/sidebar'
 import NavLayout from "../Layout/navLayout"
 import MainPage from "../MainContent/mainPage"
-import CreateModal from "../CreateContent/CreateContentModal"
-import Notifbox from "../NotifBox/notifbox"
+import Create from "../Create/Create"
 
 const router = createBrowserRouter([
     {
         Component: NavLayout,
         children: [{
-            path: "",
+            path: "/home",
             Component: MainPage
-        }]
+        },
+        {
+            path:  "/create",
+            Component: Create
+        }
+    ]
     },
     {
-        path: "/",
-        Component: Navbar
-    },
-    {
-        path: "/login",
+        path: "",
         Component: Login
     },
     {   
         path: "/register",
         Component: Register
     },
-    {
-        path: "/modal",
-        Component: CreateModal
-    },
-    {
-        path: "/notifbox",
-        Component: Notifbox
-    }
 ])
 
 export default router

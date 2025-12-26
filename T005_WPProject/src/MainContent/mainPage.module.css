@@ -1,4 +1,4 @@
-.main-container {
+.mainContainer {
     display: flex;
     height: 100vh;
     width: 100vw;
@@ -6,12 +6,13 @@
 
 }
 
-.sidebar-space {
+.sidebarSpace {
+    margin-right: 10px;
     display: flex;
     flex-direction: column;
     width: 100px;
 }
-.main-page {
+.mainPage {
     display: flex;
     flex: 1;
     height: 100%;
@@ -20,7 +21,7 @@
     overflow-y: auto;
 }
 
-.content-container {
+.contentContainer {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -29,7 +30,7 @@
     height: 500vh;
 }
 
-.row-content {
+.rowContent {
     border: 3px solid white;
     width: 800px;
     height: 400px;

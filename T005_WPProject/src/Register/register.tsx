@@ -7,7 +7,7 @@ export default function register() {
     const Navigate = useNavigate()
 
     function goToLogin() {
-        Navigate("/login")
+        Navigate("/")
     }
 
     return (
@@ -30,7 +30,7 @@ export default function register() {
                     </select>
                     <br/>
                     <input type="submit" value="Create Account" className='submit'></input>
-                    <p>Already Have an account? <a href="/login">Login</a></p>
+                    <p>Already Have an account? <a href="/">Login</a></p>
                     
                     {/* <link to="/login">login</link> */}
                     

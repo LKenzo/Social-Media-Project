@@ -1,0 +1,8 @@
+.uploadImageContainer {
+    display: flex;
+    border: gray solid 1px;
+}
+
+.uploadImageButton {
+    display: flex;
+}
