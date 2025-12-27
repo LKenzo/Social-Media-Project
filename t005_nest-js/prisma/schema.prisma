@@ -1,92 +1,92 @@
 
-datasource db {
-  provider = "mysql"
-}
+  datasource db {
+    provider = "mysql"
+  }
 
-generator client {
-  provider = "prisma-client"
-  output          = "../src/generated/prisma"
-  moduleFormat  = "cjs"
-}
-  
-model User { 
-  UserID Int @default(autoincrement()) @id 
-  Username String @unique @db.VarChar(255) 
-  Password String @db.VarChar(255) 
-  Description String? @db.VarChar(255) 
-  ProfilePicture String? @db.VarChar(255) 
-  Followers Int @default(0) 
-  TotalLikes Int @default(0) 
-  TotalReports Int @default(0) 
-  AreaID Int?
-  PrivateContent Boolean @default(false) 
-  PrivatePinned Boolean @default(false) 
-  PrivateLike Boolean @default(false) 
-  LikeNotification Boolean @default(true) 
-  CommentNotification Boolean @default(true) 
-  FollowNotification Boolean @default(true)
-  Contents        Content[]
-  Comments        Comment[]
-  Histories       HistoryContent[]
-}
+  generator client {
+    provider = "prisma-client"
+    output          = "../src/generated/prisma"
+    moduleFormat  = "cjs"
+  }
+    
+  model User { 
+    UserID Int @default(autoincrement()) @id 
+    Username String @unique @db.VarChar(255) 
+    Password String @db.VarChar(255) 
+    Description String? @db.VarChar(255) 
+    ProfilePicture String? @db.VarChar(255) 
+    Followers Int @default(0) 
+    TotalLikes Int @default(0) 
+    TotalReports Int @default(0) 
+    AreaID Int?
+    PrivateContent Boolean @default(false) 
+    PrivatePinned Boolean @default(false) 
+    PrivateLike Boolean @default(false) 
+    LikeNotification Boolean @default(true) 
+    CommentNotification Boolean @default(true) 
+    FollowNotification Boolean @default(true)
+    Contents        Content[]
+    Comments        Comment[]
+    Histories       HistoryContent[]
+  }
 
-model Content {
-  ContentID Int @id @default(autoincrement())
-  CreatorID Int
-  ParentID Int?     
-  Title String? @db.VarChar(255)
-  Description String? @db.VarChar(255)
-  PostType String @db.VarChar(255)
-  Private Boolean @default(false)
-  Views Int @default(0)
-  Likes Int @default(0)
-  Comments Int @default(0)
-  Pins Int @default(0)
-  Reports Int @default(0)
-  Score Float @default(0)
-  AreaID Int
-  CreatedAt DateTime @default(now())
-  PublishedAt DateTime?
-  Creator User @relation(fields: [CreatorID], references: [UserID])
-  
-  Files File[]
-  ContentComments Comment[]
-  Histories HistoryContent[]
-}
+  model Content {
+    ContentID Int @id @default(autoincrement())
+    CreatorID Int
+    ParentID Int?     
+    Title String? @db.VarChar(255)
+    Description String? @db.VarChar(255)
+    PostType String @db.VarChar(255)
+    Private Boolean @default(false)
+    Views Int @default(0)
+    Likes Int @default(0)
+    Comments Int @default(0)
+    Pins Int @default(0)
+    Reports Int @default(0)
+    Score Float @default(0)
+    AreaID Int
+    CreatedAt DateTime @default(now())
+    PublishedAt DateTime?
+    Creator User @relation(fields: [CreatorID], references: [UserID])
+    
+    Files File[]
+    ContentComments Comment[]
+    Histories HistoryContent[]
+  }
 
-model File {
-  FileID Int @id @default(autoincrement())
-  FilePath String @db.VarChar(255)
-  FileType String @db.VarChar(255)
-  
-  ContentID Int
-  ContentAreaID Int
-  Content Content  @relation(fields: [ContentID], references: [ContentID])
-}
+  model File {
+    FileID Int @id @default(autoincrement())
+    FilePath String @db.VarChar(255)
+    FileType String @db.VarChar(255)
+    
+    ContentID Int
+    ContentAreaID Int
+    Content Content  @relation(fields: [ContentID], references: [ContentID])
+  }
 
-model Comment {
-  CommentID Int @id @default(autoincrement())
-  ContentID Int
-  CreatorID Int
-  ParentID Int?
-  
-  Text String @db.VarChar(255)
-  CreatedAt DateTime @default(now())
+  model Comment {
+    CommentID Int @id @default(autoincrement())
+    ContentID Int
+    CreatorID Int
+    ParentID Int?
+    
+    Text String @db.VarChar(255)
+    CreatedAt DateTime @default(now())
 
-  Content Content @relation(fields: [ContentID], references: [ContentID])
-  Creator User @relation(fields: [CreatorID], references: [UserID])
-}
+    Content Content @relation(fields: [ContentID], references: [ContentID])
+    Creator User @relation(fields: [CreatorID], references: [UserID])
+  }
 
-model HistoryContent {
-  UserID Int
-  ContentID Int
-  
-  Reps Int @default(0)
-  Liked Boolean @default(false)
-  Pinned Boolean @default(false)
+  model HistoryContent {
+    UserID Int
+    ContentID Int
+    
+    Reps Int @default(0)
+    Liked Boolean @default(false)
+    Pinned Boolean @default(false)
 
-  User User @relation(fields: [UserID], references: [UserID])
-  Content Content @relation(fields: [ContentID], references: [ContentID])
+    User User @relation(fields: [UserID], references: [UserID])
+    Content Content @relation(fields: [ContentID], references: [ContentID])
 
-  @@id([UserID, ContentID])
-}
+    @@id([UserID, ContentID])
+  }

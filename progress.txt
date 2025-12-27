@@ -34,3 +34,7 @@
 - Membuat mainLayout tidak static (Tombol dapat membuat overlay/navigate)
 - Menambahkan snowflake background
 - Membenarkan + memperbagus beberapa Layout
+
+11:29 PM 12/27/2025
+- Membenarkan content controller dan service
+- Menambahkan user login authentication (masih error)

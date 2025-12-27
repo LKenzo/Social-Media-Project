@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ContentsService } from './contents.service';
 import { ContentsController } from './contents.controller';
-import { PrismaService } from 'src/prisma.service';
+import { PrismaService } from 'src/prisma/prisma.service';
 
 @Module({
   controllers: [ContentsController],
