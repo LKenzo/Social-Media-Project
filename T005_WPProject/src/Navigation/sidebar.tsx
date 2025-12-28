@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import styles from './sidebar.module.css'
 import { Home, Inbox, LogOut, MessageSquare, Plus, Search, Settings, User } from 'react-feather'
 import { useNavigate } from 'react-router'
-import Notifbox from '../NotifBox/notifbox'
+import Notifbox from '../NotifBox/Notifbox'
 
 const sidebar = () => {
     const [user] = useState<string>(localStorage.getItem("User") || "")

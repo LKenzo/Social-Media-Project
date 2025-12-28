@@ -5,6 +5,7 @@ import Navbar from '../Navigation/sidebar'
 import NavLayout from "../Layout/navLayout"
 import MainPage from "../MainContent/mainPage"
 import Create from "../Create/Create"
+import settingsPage from "../settings/settingsPage"
 
 const router = createBrowserRouter([
     {
@@ -27,6 +28,10 @@ const router = createBrowserRouter([
         path: "/register",
         Component: Register
     },
+    {
+        path: "/settings",
+        Component: settingsPage
+    }
 ])
 
 export default router

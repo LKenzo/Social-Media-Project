@@ -7,9 +7,14 @@ import { UpdateUserDto } from './dto/update-user.dto';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  @Post()
+  @Post('register')
   create(@Body() createUserDto: CreateUserDto) {
     return this.usersService.createUser(createUserDto);
+  }
+
+  @Post('login')
+  login(@Body() loginDto: {Username: string; Password: string; AreaID: number}) {
+    return this.usersService.login(loginDto);
   }
 
   @Get()

@@ -4,20 +4,25 @@ import { IsNotEmpty, IsString, IsInt, IsOptional, MaxLength, isString } from 'cl
 export class CreateUserDto {
   @ApiProperty()
   @IsNotEmpty()
+  @IsString()
   Username: string;
 
   @ApiProperty()
   @IsNotEmpty()
+  @IsString()
   Password: string;
 
   @ApiProperty()
   @IsNotEmpty()
+  @IsInt()
   AreaID: number;
 
   @ApiProperty()
+  @IsOptional()
   Description?: string;
 
   @ApiProperty()
+  @IsOptional()
   ProfilePicture?: string;
 
 }

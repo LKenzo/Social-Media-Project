@@ -5,7 +5,7 @@
 
   generator client {
     provider = "prisma-client"
-    output          = "../src/generated/prisma"
+    output          = "../src/generated/prisma-js"
     moduleFormat  = "cjs"
   }
     
@@ -18,7 +18,7 @@
     Followers Int @default(0) 
     TotalLikes Int @default(0) 
     TotalReports Int @default(0) 
-    AreaID Int?
+    AreaID Int
     PrivateContent Boolean @default(false) 
     PrivatePinned Boolean @default(false) 
     PrivateLike Boolean @default(false) 

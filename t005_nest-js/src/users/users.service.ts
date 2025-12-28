@@ -1,8 +1,9 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from '../prisma/prisma.service';
 import  * as bcrypt from "bcrypt"
+import { error } from 'console';
 
 @Injectable()
 export class UsersService {
@@ -30,6 +31,26 @@ export class UsersService {
     })
   }
 
+  async login(dto: {Username: string; Password: string; AreaID: number }) {
+    const user = await this.prisma.user.findFirst({
+      where: {
+        Username: dto.Username,
+        AreaID: dto.AreaID
+      }
+
+    })
+    if (!user) {
+      throw new UnauthorizedException("User not found!")
+    }
+
+    const checkPassword = await bcrypt.compare(dto.Password, user.Password)
+    if(!checkPassword) {
+      throw new UnauthorizedException("Wrong Password!")
+    }
+
+    return user;
+  }
+
   async findAll() {
     return this.prisma.user.findMany();
   }
@@ -55,7 +76,7 @@ export class UsersService {
       const targetUsername = dto.Username || oldUser.Username; 
       const targetArea = dto.AreaID || oldUser.AreaID; 
       
-      const checkDuel = await this.prisma.user.findFirst({
+      const checkDuplicate = await this.prisma.user.findFirst({
           where: {
              Username: targetUsername,
              AreaID: targetArea,
@@ -63,7 +84,7 @@ export class UsersService {
           }
        });
 
-       if (checkDuel) throw new BadRequestException('Username taken');
+       if (checkDuplicate) throw new BadRequestException('Username taken');
     }
 
     return this.prisma.user.update({
@@ -73,10 +94,17 @@ export class UsersService {
   }
 
   async remove(id: number) {
-    await this.findOne(id);
+    const user = await this.prisma.user.findUnique({
+      where: {UserID: id}
+
+    })
+    if (!user) {
+      throw new NotFoundException('User not Found')
+    }
 
     return this.prisma.user.delete({
-      where: { UserID: id }
-    });
+      where: { UserID: id}
+    })
   }
+
 }

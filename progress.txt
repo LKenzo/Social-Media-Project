@@ -38,3 +38,9 @@
 11:29 PM 12/27/2025
 - Membenarkan content controller dan service
 - Menambahkan user login authentication (masih error)
+
+11:17 PM 12/28/2025
+- Menambahkan Settings Page (Belum tuntas pada bagian select profile)
+- Membenarkan user login and registeration authentication
+- Menghubungkan user login and register backend dengan login
+- Mengerjakan JWT (belum selesai)
