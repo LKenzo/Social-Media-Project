@@ -45,6 +45,19 @@
     cursor: pointer;
 }
 
+.profileButton {
+    border: 0;
+    padding: 0;
+    background-color: transparent;
+    width: fit-content;
+    height: fit-content;
+}
+
+.profileButton:hover {
+    color: transparent;
+    background-color: transparent;
+}
+
 .profileContainer {
     display: flex;
     flex-direction: column;

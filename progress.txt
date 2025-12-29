@@ -44,3 +44,9 @@
 - Membenarkan user login and registeration authentication
 - Menghubungkan user login and register backend dengan login
 - Mengerjakan JWT (belum selesai)
+
+10:40 PM 12/29/2025
+- Menambahkan ContentPage (Dummy data)
+- Menambahkan profile page pada Settings Page
+- Membenarkan JWT pada user
+- Menambhakan JWT pada login authentication frontend

@@ -101,6 +101,63 @@
     flex-direction: column;
     justify-content: space-between;
     background-color: rgba(59, 59, 59, 0.114);
-    height: 500px;
+    height: 520px;
+    width: 600px;
+}
+
+.profileContent {
+    display: flex;
+    flex-direction: column;
+    width: 600px;
+}
+
+.profileChooser {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profileFrame {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    border-radius: 100px;
+    height: 150px;
+    width: 150px;
+}
+
+.profilePreview {
+    border: gray solid 3px;
+    border-radius: 100px;
+    height: 150px;
+    width: 150px;
+}
+
+.profileButton {
+    position: absolute;
+    top: 65px;
+}
+
+.descContainer {
+    flex: 1;
+    flex-direction: column;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.textField {
+    padding: 10px 10px 100px 10px;
+    background-color: transparent;
+    border: gray solid 1px;
+    border-radius: 5px;
+}
+
+.buttonContainer {
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.button{
     width: 600px;
 }

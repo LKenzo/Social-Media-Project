@@ -24,9 +24,10 @@ export default function login() {
                 AreaID: parseInt(region)
             }
 
-            const backend = await axios.post("http://localhost:3000/users/login", userData)
-            console.log("Backend:", backend)
-            localStorage.setItem("user_data", JSON.stringify(backend.data))
+            const backend = await axios.post("http://localhost:3000/auth/login", userData)
+            
+            localStorage.setItem("accessToken", backend.data.accessToken)
+            localStorage.setItem("userData", JSON.stringify(backend.data.userData))
             setIsLoading(false)
             Navigate("/home")
         }

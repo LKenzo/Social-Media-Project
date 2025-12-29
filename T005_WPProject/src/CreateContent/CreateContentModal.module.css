@@ -47,6 +47,7 @@
 
 
 .private {
+    /* background-color: red; */
     display: flex;
     justify-content: space-between;
     border: gray solid 1px;

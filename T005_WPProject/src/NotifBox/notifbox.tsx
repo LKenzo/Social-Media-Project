@@ -15,8 +15,8 @@ const test:NotifItems[] = [
 ];
 
 type notifProps = {
-open: boolean;
-onClose: () => void;
+    open: boolean;
+    onClose: () => void;
 }
 
 const Notifbox = ({open, onClose}:notifProps) => {

@@ -1,11 +1,11 @@
 import { createBrowserRouter } from "react-router"
 import Register from '../Register/register'
 import Login from '../Login/login'
-import Navbar from '../Navigation/sidebar'
 import NavLayout from "../Layout/navLayout"
 import MainPage from "../MainContent/mainPage"
 import Create from "../Create/Create"
 import settingsPage from "../settings/settingsPage"
+import ContentCard from "../Components/contentcard"
 
 const router = createBrowserRouter([
     {
@@ -17,6 +17,10 @@ const router = createBrowserRouter([
         {
             path:  "/create",
             Component: Create
+        },
+        {
+            path: "/settings",
+            Component: settingsPage
         }
     ]
     },
@@ -27,10 +31,6 @@ const router = createBrowserRouter([
     {   
         path: "/register",
         Component: Register
-    },
-    {
-        path: "/settings",
-        Component: settingsPage
     }
 ])
 
