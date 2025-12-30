@@ -1,8 +1,11 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Request, UseInterceptors, UploadedFile } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { AuthGuard } from '@nestjs/passport';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { diskStorage } from 'multer';
+import { extname } from 'path';
 
 @Controller('users')
 export class UsersController {
@@ -13,12 +16,11 @@ export class UsersController {
     return this.usersService.createUser(createUserDto);
   }
 
-  // @Post('login')
-  // login(@Body() loginDto: {Username: string; Password: string; AreaID: number}) {
-  //   return this.usersService.login(loginDto);
-  // }
-
-
+  @UseGuards(AuthGuard('jwt'))
+  @Get('profile')
+  getProfile(@Request() req:any) {
+    return this.usersService.findOne(req.user.UserID)
+  }
 
   @Get()
   findAll() {
@@ -32,7 +34,17 @@ export class UsersController {
 
   @UseGuards(AuthGuard('jwt'))
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
+  @UseInterceptors(FileInterceptor('ProfilePicture', {
+    storage: diskStorage({
+      destination: './uploads',
+      filename: (req, file, callback) => {
+        callback(null, `${Date.now()}${extname(file.originalname)}`);
+      }
+    })
+  }))
+  update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto, @UploadedFile() file: Express.Multer.File) {
+    if (file) updateUserDto.ProfilePicture = file.filename
+    if (updateUserDto.AreaID) updateUserDto.AreaID = +updateUserDto.AreaID
     return this.usersService.update(+id, updateUserDto);
   }
   

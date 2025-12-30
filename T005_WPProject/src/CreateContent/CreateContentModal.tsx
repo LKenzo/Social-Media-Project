@@ -19,7 +19,7 @@ export default function CreateContentModal({open, onClose}:contentProps) {
             <div className={styles.createContainer}>
                 <div className={styles.topContainer}>
                     <h3>Create Content</h3>
-                    <button onClick={onClose}>
+                    <button className={styles.button} onClick={onClose}>
                         <X/>
                     </button>
                 </div>
@@ -38,10 +38,10 @@ export default function CreateContentModal({open, onClose}:contentProps) {
                     </div>
                     <h6>Content Type</h6>
                     <div className={styles.contentType}>
-                        <button className={styles.imgButton} onClick={() => setContentType('image')}>
+                        <button className={`${styles.imgButton} ${styles.button}`} onClick={() => setContentType('image')}>
                             <Image /> Image
                         </button>
-                        <button className={styles.imgButton}onClick={() => setContentType('video')}>
+                        <button className={`${styles.imgButton} ${styles.button}`}onClick={() => setContentType('video')}>
                             <Video /> Video
                         </button>
                     </div>
@@ -51,10 +51,10 @@ export default function CreateContentModal({open, onClose}:contentProps) {
                 </div>
                 <div className={styles.bottomContainer}>
                     <div className={styles.test}>
-                        <button className={styles.submitButton} onClick={onClose}>
+                        <button className={`${styles.submitButton} ${styles.button}`} onClick={onClose}>
                             Cancel
                         </button>
-                        <button className={styles.submitButton}>
+                        <button className={`${styles.submitButton} ${styles.button}`}>
                             Create Content
                         </button>
                     </div>

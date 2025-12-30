@@ -47,7 +47,7 @@ const sidebar = () => {
                         <Settings />
                     </button>
                     <button className={styles.button}>
-                        <LogOut className={styles.button}/>
+                        <LogOut className={styles.button} onClick={() =>navigateTo('')}/>
                     </button>
                 </div>
             </div>

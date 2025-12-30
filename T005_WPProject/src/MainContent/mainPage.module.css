@@ -15,6 +15,7 @@
 .mainPage {
     display: flex;
     flex-direction: column;
+    align-items: center;
     flex: 1;
     height: 100%;
     width: 100%;
@@ -22,9 +23,24 @@
 }
 
 .rowContent {
-    margin: 100px;
+    margin: 20px;
     display: grid;
-    justify-content: center;
-    grid-template-columns: 400px 400px 400px;
+    grid-template-columns: repeat(3, 1fr);
     row-gap: 20px;
+    gap: 20px;
+}
+
+.feedBar {
+    margin-top: 20px;
+    padding-bottom: 10px;
+    display: flex;
+    width: 70%;
+    gap: 10px;
+    border-bottom: 1px solid gray;
+}
+
+.feedOptions {
+    background-color: transparent;
+    border: gray solid 1px;
+    border-radius: 20px;
 }

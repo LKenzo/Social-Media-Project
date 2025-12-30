@@ -39,26 +39,6 @@ async findUser(username: string, areaId: number) {
     },
   });
 }
-  
-  // async login(dto: {Username: string; Password: string; AreaID: number }) {
-  //   const user = await this.prisma.user.findFirst({
-  //     where: {
-  //       Username: dto.Username,
-  //       AreaID: dto.AreaID
-  //     }
-
-  //   })
-  //   if (!user) {
-  //     throw new UnauthorizedException("User not found!")
-  //   }
-
-  //   const checkPassword = await bcrypt.compare(dto.Password, user.Password)
-  //   if(!checkPassword) {
-  //     throw new UnauthorizedException("Wrong Password!")
-  //   }
-
-  //   return user;
-  // }
 
   async findAll() {
     return this.prisma.user.findMany();

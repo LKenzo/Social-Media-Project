@@ -50,3 +50,7 @@
 - Menambahkan profile page pada Settings Page
 - Membenarkan JWT pada user
 - Menambhakan JWT pada login authentication frontend
+
+11:05 PM 12/30/2025
+- Menambahkan SearchPage (Frontend doang)
+- Melakukan update profile dan bio pada settings (terhubung dengan backend, tetapi profile masih tidak bisa ditampilkan)

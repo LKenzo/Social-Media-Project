@@ -5,7 +5,7 @@ import NavLayout from "../Layout/navLayout"
 import MainPage from "../MainContent/mainPage"
 import Create from "../Create/Create"
 import settingsPage from "../settings/settingsPage"
-import ContentCard from "../Components/contentcard"
+import SearchPage from "../Search/search"
 
 const router = createBrowserRouter([
     {
@@ -21,7 +21,11 @@ const router = createBrowserRouter([
         {
             path: "/settings",
             Component: settingsPage
-        }
+        },
+        {
+        path: '/search',
+        Component: SearchPage
+    }
     ]
     },
     {

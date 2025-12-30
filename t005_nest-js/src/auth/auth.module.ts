@@ -10,7 +10,7 @@ import { JwtStrategy } from './jwt.strategy';
     JwtModule.register({
       global: true,
       secret: process.env.JWT_SECRET ?? 'JWT_GACOR',
-      signOptions: {expiresIn: '10m'}
+      signOptions: {expiresIn: '60m'}
     })
   ],
   controllers: [AuthController],

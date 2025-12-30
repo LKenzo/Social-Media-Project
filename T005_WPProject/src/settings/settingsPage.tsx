@@ -1,15 +1,44 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import style from './settingsPage.module.css'
+import axios from 'axios'
 
 
-const settingsPage = () => {
+const SettingsPage = () => {
     const [file, setFile] = useState<File | undefined>()
     const [preview, setPreview] = useState <string | undefined>(undefined) 
-    
+    const [userId, setUserId] = useState <number | null>(null)
+    const [bio, setBio] = useState ("")
+
     const fileRef = useRef<HTMLInputElement>(null)
     const handleButtonClick = () => {
         fileRef.current?.click()
     }
+
+
+    useEffect(() => {
+        const fetchUserData = async() => {
+            try {
+                const token = localStorage.getItem("accessToken")
+                const response = await axios.get("http://localhost:3000/users/profile", {
+                    headers: {Authorization: `Bearer ${token}`}
+                })
+
+                const data = response.data
+                console.log(data)
+                setUserId(data.UserID)
+
+                setBio(data.Description || "")
+                if (data.ProfilePicture) {
+                    console.log(data.ProfilePicture)
+                    setPreview(`http://localhost:3000/uploads/${data.ProfilePicture}`)
+                }
+            }
+            catch(error) {
+                console.error("Error tryin to fetch user data")
+            }
+        } 
+        fetchUserData()
+    }, [])
 
     function handleOnChange(e: React.FormEvent<HTMLInputElement>) {
         const target = e.target as HTMLInputElement & {
@@ -23,7 +52,30 @@ const settingsPage = () => {
         }
 
         fileReader.readAsDataURL(target.files[0])
-        
+    }
+
+    async function handleUpdate() {
+        if(!userId) {
+            console.error("wait")
+            alert("wait userDatanya masih belum keambil kak!")
+            return
+        }
+        try {
+            const newData = new  FormData()
+            newData.append('Description', bio)
+    
+            if(file) {
+                newData.append('ProfilePicture', file)
+            }
+    
+            const token = localStorage.getItem("accessToken")
+            await axios.patch(`http://localhost:3000/users/${userId}`, newData, {
+                headers: {'Authorization' : `Bearer ${token}`}
+            })
+        }
+        catch(error) {
+            console.error(error)
+        }
     }
 
     return (
@@ -118,12 +170,12 @@ const settingsPage = () => {
                     <div className={style.containerOption}>
                         <div className={style.descContainer}>
                             <label className={style.label}>Bio/Description</label>
-                            <input type="text" className={style.textField} placeholder='hello'/>
+                            <input type="text" className={style.textField} placeholder='hello' value={bio} onChange={(e) => setBio(e.target.value)}/>
                             <p className={style.p}>../200 characters</p>
                         </div>
                     </div>
                     <div className={style.buttonContainer}>
-                        <button className={style.button}>
+                        <button className={style.button} onClick={handleUpdate}>
                             Update Profile
                         </button>
                     </div>
@@ -133,4 +185,4 @@ const settingsPage = () => {
     )
 }
 
-export default settingsPage
+export default SettingsPage

@@ -75,11 +75,22 @@ const mainPage = () => {
         <div className={styles.mainContainer}>
             <div className={styles.sidebarSpace}></div>
             <div className={styles.mainPage}>
-                    <div className={styles.rowContent}>
-                        {feedDummy.map((item => (
-                            <ContentCard key={item.id} data={item} />
-                        )))}
-                    </div>
+                <div className={styles.feedBar}>
+                    <button className={styles.feedOptions}>
+                        <label htmlFor="">All</label>
+                    </button>
+                    <button className={styles.feedOptions}>
+                        <label htmlFor="">Following</label>
+                    </button>
+                    <button className={styles.feedOptions}>
+                        <label htmlFor="">Friends</label>
+                    </button>
+                </div>
+                <div className={styles.rowContent}>
+                    {feedDummy.map((item => (
+                        <ContentCard key={item.id} data={item} />
+                    )))}
+                </div>
             </div>
         </div>
     )
