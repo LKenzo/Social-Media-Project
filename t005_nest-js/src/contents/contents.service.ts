@@ -6,54 +6,43 @@ import { UpdateContentDto } from './dto/update-content.dto';
 @Injectable()
 export class ContentsService {
   constructor(private prisma: PrismaService) {}
-
-  async create(createContentDto: CreateContentDto) {
-    return this.prisma.content.create({
-      data: { 
-        Title: createContentDto.Title,
-        Description: createContentDto.Description,
-        PostType: createContentDto.PostType,
-        AreaID: createContentDto.AreaID,
-        Creator: {
-          connect: {
-            UserID: createContentDto.UserID 
-          }
-        }
-      }
-    });
-  }
-
-  async findAll() {
-    return this.prisma.content.findMany({
-      include: { Creator: true }
-    });
-  }
-
-  async findOne(id: number) {
-    const content = await this.prisma.content.findUnique({
-      where: { ContentID: id },
-      include: { Creator: true }
-    });
-
-    if (!content) throw new NotFoundException('Content tidak ditemukan');
+  
+  async create(dto: CreateContentDto, files: {media?: Express.Multer.File[], thumbnail?: Express.Multer.File[]}, userID: number) {
+    const allFiles : any[] = []
     
-    return content;
-  }
+    if(files.media) {
+      allFiles.push({
+        FilePath: files.media[0].filename,
+        FileType: files.media[0].mimetype,
+        ContentAreaID: Number(dto.AreaID)
+      }) 
+    }
 
-  async update(id: number, updateContentDto: UpdateContentDto) {
-    await this.findOne(id); 
+    if(files.thumbnail) {
+      allFiles.push({
+        FilePath: files.thumbnail[0].filename,
+        FileType: 'thumbnail',
+        ContentAreaID: Number(dto.AreaID)
+      })
+    }
 
-    return this.prisma.content.update({
-      where: { ContentID: id },
-      data: updateContentDto
-    });
-  }
+    return this.prisma.content.create({
+      data: {
+        Title: dto.Title,
+        Description: dto.Description,
+        PostType: dto.PostType,
+        AreaID: Number(dto.AreaID),
+        Creator: {
+          connect: {UserID: userID}
+        },
 
-  async remove(id: number) {
-    await this.findOne(id);
-
-    return this.prisma.content.delete({
-      where: { ContentID: id }
-    });
+        Files: {
+          create: allFiles
+        }
+      },
+      include: {
+        Files: true
+      }
+    })
   }
 }

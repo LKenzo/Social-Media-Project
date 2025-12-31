@@ -4,16 +4,17 @@ import { AuthService } from './auth.service';
 import { UsersModule } from 'src/users/users.module';
 import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './jwt.strategy';
+import { RtStrategy } from './rt.strategy';
 
 @Module({
   imports: [UsersModule,
     JwtModule.register({
       global: true,
       secret: process.env.JWT_SECRET ?? 'JWT_GACOR',
-      signOptions: {expiresIn: '60m'}
+      signOptions: {expiresIn: '1h'}
     })
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy]
+  providers: [AuthService, JwtStrategy, RtStrategy]
 })
 export class AuthModule {}

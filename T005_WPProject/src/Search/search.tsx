@@ -1,6 +1,8 @@
 import { Search } from 'react-feather'
 import ContentCard from '../Components/contentcard'
 import styles from './search.module.css'
+import { useEffect, useState } from 'react'
+import axios from 'axios'
 
 const feedDummy = [
     {
@@ -72,14 +74,33 @@ const feedDummy = [
 ]
 
 const SearchPage = () => {
+    const [target, setTarget] = useState("")
+    const [result, setResult] = useState({ search: [], discover: []})
+    
+    useEffect(() => {
+        if(!target) {
+            return;
+        }
+
+        const debounce = setTimeout(async () => {
+            try {
+                const response = await axios.get(`http://local:3000/search?target=${target}`)
+                setResult(response.data)
+            }
+            catch(error) {
+                console.error("Search Error!", error)
+            }
+        }, 1000)
+        return() => clearTimeout(debounce)
+    }, [target])
+
     return (
-        
         <div className={styles.mainContainer}>
             <div className={styles.sidebarSpace}></div>
             <div className={styles.mainPage}>
                 <div className={styles.searchBar}>
                     <Search />
-                    <input type="text" placeholder='Search post, content, and people...' className={styles.searchField}/>
+                    <input type="text" placeholder='Search post, content, and people...' className={styles.searchField} onChange={(e) => setTarget(e.target.value)}/>
                 </div>
                 <div className={styles.rowContent}>
                     {feedDummy.map((item => (

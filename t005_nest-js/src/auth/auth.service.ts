@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from 'src/users/users.service';
 import * as bcrypt from "bcrypt"
@@ -17,18 +17,38 @@ export class AuthService {
 
         return null
     }
-    async login(user: any) {
-        const data = {
-            sub: user.UserID,
-            username: user.Username,
-            areaID: user.AreaID
+
+    private async getTokens(userId: number, username: string, areaID: number) {
+        const payload = {
+            sub: userId,
+            username: username,
+            areaID: areaID
         }
 
+        const [at, rt] = await Promise.all([
+            this.jwtService.signAsync(payload, {
+                secret: process.env.JWT_SECRET || 'JWT_GACOR',
+                expiresIn: '15m'
+            }),
+            this.jwtService.signAsync(payload, {
+                secret: 'RefreshTokenBaruKu',
+                expiresIn: '7d'
+            })
+        ])
         return {
-            accessToken: await this.jwtService.signAsync(data),
-            userData: user
+            accessToken: at,
+            refreshToken: rt
         }
     }
 
+    async login(user: any) {
+        return this.getTokens(user.UserID, user.Username, user.AreaID)
+    }
 
+    async refreshTokens(userId: number, rt: string) {
+        const user = await this.userService.findOne(userId)
+        if (!user) throw new ForbiddenException('Access Denied')
+
+        return this.getTokens(user.UserID, user.Username, user.AreaID || 0)
+    }
 }

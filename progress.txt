@@ -54,3 +54,8 @@
 11:05 PM 12/30/2025
 - Menambahkan SearchPage (Frontend doang)
 - Melakukan update profile dan bio pada settings (terhubung dengan backend, tetapi profile masih tidak bisa ditampilkan)
+
+08:40 PM 12/31/2025
+- Menambahkan fitur SearchPage (Levenshtein, sudah bisa untuk mencari di swagger dengan menggunakan dummy data di database)
+- Mengaplikasikan debounce pada frontend SearchPage (belum dicoba)
+- Membuat Create Content backend (Menggunakan Multer)

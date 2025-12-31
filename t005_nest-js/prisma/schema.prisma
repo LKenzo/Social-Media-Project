@@ -58,7 +58,6 @@
     FileID Int @id @default(autoincrement())
     FilePath String @db.VarChar(255)
     FileType String @db.VarChar(255)
-    
     ContentID Int
     ContentAreaID Int
     Content Content  @relation(fields: [ContentID], references: [ContentID])
