@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    border: darkgray solid 3px;
+    border: gray solid 1px;
     height: 100vh;
     width: 100px;
     position: fixed;
@@ -13,7 +13,7 @@
     flex-direction: column;
     justify-content: space-evenly;
     align-items: center;
-    border: darkgray solid 1px;
+    border: gray solid 1px;
     height: 400px;
 }
 
@@ -63,9 +63,18 @@
     flex-direction: column;
     align-items: center;
     padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.profileWrapper {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border-bottom: 1px solid gray;
 }
 
 .profilePic {
+    height: 50px;
     width: 50px;
     border-radius: 100px;   
 }

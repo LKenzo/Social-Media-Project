@@ -59,3 +59,8 @@
 - Menambahkan fitur SearchPage (Levenshtein, sudah bisa untuk mencari di swagger dengan menggunakan dummy data di database)
 - Mengaplikasikan debounce pada frontend SearchPage (belum dicoba)
 - Membuat Create Content backend (Menggunakan Multer)
+
+11:50 PM 1/1/2025
+- Membuat Profile page untuk frontend
+- Membuat Profile terupdate di seluruh fitur melalui settings
+- Membuat content agar dapat dibuat (Create Content)

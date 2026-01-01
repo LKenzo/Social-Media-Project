@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsBoolean, IsNumber, IsString } from "class-validator";
+import { Transform } from "class-transformer";
+import { IsBoolean, IsDateString, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class CreateContentDto {
   @ApiProperty()
@@ -23,5 +24,10 @@ export class CreateContentDto {
 
   @ApiProperty()
   @IsBoolean()
+  @Transform(({ value }) => value === 'true')
   Private: boolean;
+
+  @ApiProperty()
+  @IsDateString()
+  PublishedAt: string
 }

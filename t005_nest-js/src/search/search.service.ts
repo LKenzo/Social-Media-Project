@@ -77,9 +77,32 @@ export class SearchService {
       }
     }
 
+    const mapToDto = (items: typeof contents) => items.map(content => {
+        let finalMedia = "";
+        
+        const thumbnail = content.Files.find(e => e.FileType === 'thumbnail');
+        
+        if (thumbnail) {
+            finalMedia = thumbnail.FilePath; 
+        } else if (content.Files.length > 0) {
+            finalMedia = content.Files[0].FilePath; 
+        }
+
+        return {
+            ContentID: content.ContentID,
+            Title: content.Title,
+            Description: content.Description,
+            PostType: content.PostType,
+            MediaURL: finalMedia, 
+            CreatorName: content.Creator.Username,
+            CreatorProfile: content.Creator.ProfilePicture,
+            TotalLikes: content.Likes
+        };
+    });
+
     return {
-      search: searchResult,
-      discover: discoverMore
+      search: mapToDto(searchResult),
+      discover: mapToDto(discoverMore)
     }
 
   }

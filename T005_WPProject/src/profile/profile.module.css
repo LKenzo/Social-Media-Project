@@ -1,0 +1,112 @@
+.mainContainer {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    background-color: black;
+    overflow: hidden;
+}
+
+.sidebarSpace {
+    margin-right: 10px;
+    display: flex;
+    flex-direction: column;
+    width: 100px;
+}
+.mainPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.profileContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profileContainer div, img {
+    margin: 15px 0px;
+}
+
+#profile {
+    margin-top: 50px;
+    margin-bottom: 30px;
+    border-radius: 100px;
+    height: 200px;
+    width: 200px;
+}
+
+.profileDiv {
+    text-align: center;
+}
+
+#username {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#bio {
+    font-size: 20px;
+    color: gray;
+}
+
+.profileComponents {
+    font-size: 20px;
+    display: flex;
+    gap: 50px;
+}
+
+#counter {
+    font-weight: bold;
+}
+
+.component {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profileButtons {
+    display: flex;
+    gap: 20px;
+}
+
+#edit {
+    background-color: rgb(220, 20, 100);
+}
+
+#share {
+    background-color: rgba(128, 128, 128, 0.305);
+    border: 1px solid rgba(128, 128, 128, 0.266);
+}
+
+.rowContent {
+    margin: 20px;
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.rowContent > div {
+    break-inside: avoid;
+    margin-bottom: 20px;
+}
+
+.feedBar {
+    margin-top: 20px;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    width: 70%;
+    gap: 10px;
+    border-top: 1px solid gray;
+    border-bottom: 1px solid gray;
+}
+
+.feedOptions {
+    background-color: transparent;
+    border-radius: 20px;
+}

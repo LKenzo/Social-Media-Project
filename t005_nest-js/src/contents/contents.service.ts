@@ -31,6 +31,8 @@ export class ContentsService {
         Title: dto.Title,
         Description: dto.Description,
         PostType: dto.PostType,
+        Private: dto.Private,
+        PublishedAt: dto.PublishedAt,
         AreaID: Number(dto.AreaID),
         Creator: {
           connect: {UserID: userID}

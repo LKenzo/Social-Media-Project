@@ -34,10 +34,13 @@
 
 .rowContent {
     margin: 20px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    row-gap: 20px;
-    gap: 20px;
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.rowContent > div {
+    break-inside: avoid;
+    margin-bottom: 20px;
 }
 
 .searchField {

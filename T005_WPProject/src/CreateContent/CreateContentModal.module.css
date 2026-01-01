@@ -144,3 +144,12 @@ h6 {
     margin-top: 20px;
     width: 400px;
 }
+
+.uploadImageContainer {
+    display: flex;
+    border: gray solid 1px;
+}
+
+.uploadImageButton {
+    display: flex;
+}

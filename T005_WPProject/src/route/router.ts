@@ -6,6 +6,7 @@ import MainPage from "../MainContent/mainPage"
 import Create from "../Create/Create"
 import settingsPage from "../settings/settingsPage"
 import SearchPage from "../Search/search"
+import profilePage from "../profile/profile"
 
 const router = createBrowserRouter([
     {
@@ -23,9 +24,13 @@ const router = createBrowserRouter([
             Component: settingsPage
         },
         {
-        path: '/search',
-        Component: SearchPage
-    }
+            path: '/search',
+            Component: SearchPage
+        },
+        {
+            path: '/profile',
+            Component: profilePage
+        }
     ]
     },
     {
