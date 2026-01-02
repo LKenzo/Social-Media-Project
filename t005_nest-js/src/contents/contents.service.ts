@@ -25,7 +25,6 @@ export class ContentsService {
         ContentAreaID: Number(dto.AreaID)
       })
     }
-
     return this.prisma.content.create({
       data: {
         Title: dto.Title,
@@ -47,4 +46,41 @@ export class ContentsService {
       }
     })
   }
+
+  async findAll() { //Belum tambahain private feature
+    return await this.prisma.content.findMany({
+      orderBy: {
+        PublishedAt: 'desc'
+      },
+      include: {
+        Files: true,
+        Creator: {
+          select: {
+            Username: true,
+            ProfilePicture: true
+          }
+        }
+      }
+    })
+  }
+
+  async findId(userID: number) {
+    return await this.prisma.content.findMany({
+      where: {
+        Creator: {
+          UserID: userID
+        }
+      },
+      include: {
+        Files: true,
+        Creator: {
+          select: {
+            Username: true,
+            ProfilePicture: true
+          }
+        }
+      }
+    })
+  }
+
 }

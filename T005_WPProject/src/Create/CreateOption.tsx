@@ -20,7 +20,12 @@ const CreateOption = (props:contentTypes) => {
                     <Plus /> Create New Content 
                 </button>
                 <div className={style.createdList}>
-                    No content created yet
+                    <>
+                    No content found
+                    {/* {result.search.map((item) => (
+                            <ContentCard key={item.ContentID} data={mapContent(item)}/>
+                        ))} */}
+                    </>
                 </div>
 
                 {isOpen && (

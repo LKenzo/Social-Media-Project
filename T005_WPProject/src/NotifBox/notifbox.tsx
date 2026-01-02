@@ -22,7 +22,7 @@ type notifProps = {
 const Notifbox = ({open, onClose}:notifProps) => {
 
     if(!open) return null
-    return( //masih kurang sih ini, harus ku tambahin samping kiri dan kanan notifbox (overlay jadi button biar bisa close otomatis)
+    return( 
         <div className={styles.mainContainer}>
             <div className={styles.topContainer}>
                 <div className={styles.notifTitle}>

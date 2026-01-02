@@ -28,7 +28,7 @@ export class AuthService {
         const [at, rt] = await Promise.all([
             this.jwtService.signAsync(payload, {
                 secret: process.env.JWT_SECRET || 'JWT_GACOR',
-                expiresIn: '15m'
+                expiresIn: '5h'
             }),
             this.jwtService.signAsync(payload, {
                 secret: 'RefreshTokenBaruKu',

@@ -10,6 +10,7 @@ type contentProps = {
 
 export default function CreateContentModal({open, onClose}:contentProps) {
     const [userID, setUserID] = useState <number | null>()
+    const [areaID, setAreaID] = useState <number | null>()
     const [title, setTitle] = useState("")
     const [description, setDescription] = useState("")
     const [contentType, setContentType] = useState<'image' | 'video' | null>(null);
@@ -54,6 +55,7 @@ export default function CreateContentModal({open, onClose}:contentProps) {
 
                 const data = response.data
                 setUserID(data.UserID)
+                setAreaID(data.AreaID)
             }
             catch(error) {
                 console.error("Error tryin to fetch user data")
@@ -85,8 +87,12 @@ export default function CreateContentModal({open, onClose}:contentProps) {
             const newForm = new FormData()
             newForm.append('Title', title)
             newForm.append('Description', description)
+            newForm.append("AreaID", String(areaID))
             newForm.append('Private', String(isPrivate))
             newForm.append('PublishedAt', new Date(publishedAt).toISOString())
+            
+            newForm.append('PostType', contentType || "")
+            
             if(file) {
                 newForm.append('media', file)
             }
@@ -98,7 +104,7 @@ export default function CreateContentModal({open, onClose}:contentProps) {
             const response = await axios.post("http://localhost:3000/contents", newForm, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
-                    Authorization: `Beaer ${token}`
+                    'Authorization': `Bearer ${token}`
                 }
             })
         }

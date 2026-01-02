@@ -32,7 +32,21 @@ export class ContentsController {
     thumbnail?: Express.Multer.File[]
   },
   @Req() req) {
+    console.log(dto);
     const userID = req.user.UserID
     return this.contentsService.create(dto, files, userID)
+  }
+
+  @Get()
+  @UseGuards(AuthGuard('jwt'))
+  getContent() {
+    return this.contentsService.findAll()
+  }
+
+  @Get('posted')
+  @UseGuards(AuthGuard('jwt'))
+  getUserContent(@Req() req) {
+    const userID = req.user.UserID
+    return this.contentsService.findId(userID)
   }
 }

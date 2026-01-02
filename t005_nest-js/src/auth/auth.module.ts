@@ -11,7 +11,7 @@ import { RtStrategy } from './rt.strategy';
     JwtModule.register({
       global: true,
       secret: process.env.JWT_SECRET ?? 'JWT_GACOR',
-      signOptions: {expiresIn: '1h'}
+      signOptions: {expiresIn: '5h'}
     })
   ],
   controllers: [AuthController],

@@ -1,21 +1,10 @@
 import { Heart, MapPin, MessageCircle} from 'react-feather'
 import styles from './contentcard.module.css'
+import type { contentCardData } from '../types/content'
 
-
-type ContentData = {
-    id: number
-    username: string
-    avatarURL: string
-    type?: 'image' | 'video' | 'text'
-    mediaURL?: string
-    caption: string
-    likes: number
-    comments: number
-    pins: number
-}
 
 interface ContentProps {
-    data: ContentData
+    data: contentCardData
 }
 
 const ContentCard = ({data}: ContentProps) => {
@@ -44,7 +33,9 @@ const ContentCard = ({data}: ContentProps) => {
                     </div>
                 )}
                 <div className={styles.userInfo}>
-                    <div className={styles.tempProfile}></div> {/*Nanti jangan lupa ganti biar gak static */}
+                    <div className={styles.tempProfile}>
+                        <img src={data.avatarURL} alt="" className={styles.profileImage}/>
+                    </div>
                     <p>{data.username}</p> 
                 </div>
                 {data.type !== 'text' && (

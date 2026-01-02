@@ -64,3 +64,8 @@
 - Membuat Profile page untuk frontend
 - Membuat Profile terupdate di seluruh fitur melalui settings
 - Membuat content agar dapat dibuat (Create Content)
+
+11:50 PM 1/2/2025
+- Menampilkan content yang telah dibuat di frontend
+- Menampilkan content yang telah disearch pada frontend
+- Menampilkan content yang telah dibuat oleh usernya sendiri (Profile)

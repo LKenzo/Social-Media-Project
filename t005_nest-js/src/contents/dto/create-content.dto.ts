@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { Transform } from "class-transformer";
-import { IsBoolean, IsDateString, IsNumber, IsOptional, IsString } from "class-validator";
+import { IsBoolean, IsDateString, IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class CreateContentDto {
   @ApiProperty()
@@ -12,14 +12,13 @@ export class CreateContentDto {
   Description: string;
 
   @ApiProperty()
-
-  UserID: number;
-
-  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
   PostType: string;
 
   @ApiProperty()
   @IsNumber()
+  @Transform(({ value }) => Number(value))
   AreaID: number;
 
   @ApiProperty()
