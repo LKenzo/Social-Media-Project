@@ -1,0 +1,154 @@
+.contentContainer {
+    position: fixed;
+    top:0;
+    left:0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    overflow-y: auto;
+    background-color: black;
+}
+
+.createContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    width: 700px;
+    background-color: black;
+}
+
+.topContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: gray solid 1px;
+    height: 50px;
+    margin-top: 10px;
+}
+
+.centerContainer {
+    display: flex;
+    flex-direction: column;
+    border-bottom: gray solid 1px;
+}
+
+.centerContainer h6 {
+    margin: 0;    
+}
+
+.bottomContainer {
+    align-items: center;
+    height: 100px;
+}
+
+
+.private {
+    /* background-color: red; */
+    display: flex;
+    justify-content: space-between;
+    border: gray solid 1px;
+}
+
+.contentType {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+}
+
+.test {
+    display: flex;
+    justify-content: space-around;
+}
+
+.imgButton {
+    display: flex;
+    gap: 10px;
+    padding: 10px 90px;
+    background-color: transparent;
+    border: gray solid 1px;
+    border-radius: 5px;
+    
+}
+
+.submitButton {
+    padding: 5px 50px;
+    background-color: transparent;
+    border: none;
+}
+
+#contentTitle {
+    padding: 10px;
+    background-color: transparent;
+    border: gray solid 1px;
+    border-radius: 5px;
+}
+
+#contentDesc {
+    padding: 10px 10px 50px 10px;
+    background-color: transparent;
+    border: gray solid 1px;
+    border-radius: 5px;
+}
+
+.private {
+    padding: 10px;
+    border: gray solid 1px;
+    border-radius: 5px;
+}
+
+#privateLabel {
+    font-size: 12px;
+}
+
+h6 {
+    font-size: 12px;
+    font-weight: 500;
+    padding-top: 10px;
+    padding-bottom: 5px;
+}
+
+.optionsContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.uploadContainer {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border: gray solid 1px;
+    border-radius: 5px;
+}
+
+.uploadContainer h6 {
+    padding-top: 0;
+}
+
+.uploadButton {
+    display: flex;
+    justify-content: center;
+    background-color: transparent;
+    border: gray solid 1px;
+    border-radius: 5px;
+}
+
+.button:hover {
+    background-color: palevioletred;
+}
+
+.submitButton {
+    margin-top: 20px;
+    width: 400px;
+}
+
+.uploadImageContainer {
+    display: flex;
+    border: gray solid 1px;
+}
+
+.uploadImageButton {
+    display: flex;
+}

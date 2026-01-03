@@ -1,91 +1,152 @@
 
-  datasource db {
-    provider = "mysql"
-  }
+datasource db {
+  provider = "mysql"
+}
 
-  generator client {
-    provider = "prisma-client"
-    output          = "../src/generated/prisma-js"
-    moduleFormat  = "cjs"
-  }
-    
-  model User { 
-    UserID Int @default(autoincrement()) @id 
-    Username String @unique @db.VarChar(255) 
-    Password String @db.VarChar(255) 
-    Description String? @db.VarChar(255) 
-    ProfilePicture String? @db.VarChar(255) 
-    Followers Int @default(0) 
-    TotalLikes Int @default(0) 
-    TotalReports Int @default(0) 
-    AreaID Int
-    PrivateContent Boolean @default(false) 
-    PrivatePinned Boolean @default(false) 
-    PrivateLike Boolean @default(false) 
-    LikeNotification Boolean @default(true) 
-    CommentNotification Boolean @default(true) 
-    FollowNotification Boolean @default(true)
-    Contents        Content[]
-    Comments        Comment[]
-    Histories       HistoryContent[]
-  }
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma-js"
+  moduleFormat  = "cjs"
+}
+  
+model User { 
+  UserID Int @default(autoincrement()) @id 
+  Username String @unique @db.VarChar(255) 
+  Password String @db.VarChar(255) 
+  Description String? @db.VarChar(255) 
+  ProfilePicture String? @db.VarChar(255) 
+  Followers Int @default(0) 
+  TotalLikes Int @default(0) 
+  TotalReports Int @default(0) 
+  AreaID Int
+  PrivateContent Boolean @default(false) 
+  PrivatePinned Boolean @default(false) 
+  PrivateLike Boolean @default(false) 
+  LikeNotification Boolean @default(true) 
+  CommentNotification Boolean @default(true) 
+  FollowNotification Boolean @default(true)
+  Contents Content[]
+  Comments Comment[]
+  Histories HistoryContent[]
+  Participant Participant[]
+}
 
-  model Content {
-    ContentID Int @id @default(autoincrement())
-    CreatorID Int
-    ParentID Int?     
-    Title String? @db.VarChar(255)
-    Description String? @db.VarChar(255)
-    PostType String @db.VarChar(255)
-    Private Boolean @default(false)
-    Views Int @default(0)
-    Likes Int @default(0)
-    Comments Int @default(0)
-    Pins Int @default(0)
-    Reports Int @default(0)
-    Score Float @default(0)
-    AreaID Int
-    CreatedAt DateTime @default(now())
-    PublishedAt DateTime?
-    Creator User @relation(fields: [CreatorID], references: [UserID])
-    
-    Files File[]
-    ContentComments Comment[]
-    Histories HistoryContent[]
-  }
+model Content {
+  ContentID Int @id @default(autoincrement())
+  CreatorID Int
+  ParentID Int?     
+  Title String? @db.VarChar(255)
+  Description String? @db.VarChar(255)
+  PostType String @db.VarChar(255)
+  Private Boolean @default(false)
+  Views Int @default(0)
+  Likes Int @default(0)
+  Comments Int @default(0)
+  Pins Int @default(0)
+  Reports Int @default(0)
+  Score Float @default(0)
+  AreaID Int
+  CreatedAt DateTime @default(now())
+  PublishedAt DateTime?
+  Creator User @relation(fields: [CreatorID], references: [UserID])
+  Files File[]
+  ContentComments Comment[]
+  Histories HistoryContent[]
+}
 
-  model File {
-    FileID Int @id @default(autoincrement())
-    FilePath String @db.VarChar(255)
-    FileType String @db.VarChar(255)
-    ContentID Int
-    ContentAreaID Int
-    Content Content  @relation(fields: [ContentID], references: [ContentID])
-  }
+model File {
+  FileID Int @id @default(autoincrement())
+  FilePath String @db.VarChar(255)
+  FileType String @db.VarChar(255)
+  ContentID Int
+  ContentAreaID Int
+  Content Content  @relation(fields: [ContentID], references: [ContentID])
+}
 
-  model Comment {
-    CommentID Int @id @default(autoincrement())
-    ContentID Int
-    CreatorID Int
-    ParentID Int?
-    
-    Text String @db.VarChar(255)
-    CreatedAt DateTime @default(now())
 
-    Content Content @relation(fields: [ContentID], references: [ContentID])
-    Creator User @relation(fields: [CreatorID], references: [UserID])
-  }
+model Comment {
+  CommentID Int @id @default(autoincrement())
+  ContentID Int
+  CreatorID Int
+  ParentID Int?
+  
+  Text String @db.VarChar(255)
+  CreatedAt DateTime @default(now())
 
-  model HistoryContent {
-    UserID Int
-    ContentID Int
-    
-    Reps Int @default(0)
-    Liked Boolean @default(false)
-    Pinned Boolean @default(false)
+  Content Content @relation(fields: [ContentID], references: [ContentID])
+  Creator User @relation(fields: [CreatorID], references: [UserID])
+}
 
-    User User @relation(fields: [UserID], references: [UserID])
-    Content Content @relation(fields: [ContentID], references: [ContentID])
 
-    @@id([UserID, ContentID])
-  }
+model HistoryContent {
+  UserID Int
+  ContentID Int
+  
+  Reps Int @default(0)
+  Liked Boolean @default(false)
+  Pinned Boolean @default(false)
+
+  User User @relation(fields: [UserID], references: [UserID])
+  Content Content @relation(fields: [ContentID], references: [ContentID])
+
+  @@id([UserID, ContentID])
+}
+
+model Notification {
+  NotificationID Int      @id @default(autoincrement())
+  Type           String   @db.VarChar(50)
+  Message        String   @db.VarChar(255)
+  IsRead         Boolean  @default(false)
+  CreatedAt      DateTime @default(now())
+
+  RecipientID Int
+  SenderID Int
+  ContentID Int?
+}
+
+model Room {
+  RoomID Int @id @default(autoincrement())
+  Name String? @db.VarChar(255)
+  PictureURL String? @db.VarChar(255)
+  Type String @db.VarChar(255)
+  CreatedAt DateTime @default(now())
+  UpdatedAt DateTime @updatedAt
+
+  Participants Participant[]
+  Messages Message[]
+}
+
+model Participant {
+  ParticipantID Int@id @default(autoincrement())
+  UserID Int
+  RoomID Int
+  Role String @default("MEMBER") @db.VarChar(255)
+  JoinedAt DateTime @default(now())
+
+  User User @relation(fields: [UserID], references: [UserID])
+  Room Room @relation(fields: [RoomID], references: [RoomID])
+}
+
+model Message {
+  MessageID Int @id @default(autoincrement())
+  RoomID Int
+  ContentID Int?
+  Text String? @db.Text 
+  MediaURL String? @db.VarChar(255) 
+  MediaType String? @db.VarChar(255) 
+  
+  SenderID Int
+  SenderName String? @db.VarChar(255) 
+  SenderProfile String @db.VarChar(255)
+  
+  CreatedAt DateTime @default(now())
+
+  Room Room @relation(fields: [RoomID], references: [RoomID])
+}
+
+model CommunityGroup {
+  ID Int @id @default(autoincrement())
+  CommunityRoomID Int
+  RoomID Int
+  CreatedAt DateTime @default(now())
+}

@@ -1,0 +1,71 @@
+-- CreateTable
+CREATE TABLE `Notification` (
+    `NotificationID` INTEGER NOT NULL AUTO_INCREMENT,
+    `Type` VARCHAR(50) NOT NULL,
+    `Message` VARCHAR(255) NOT NULL,
+    `IsRead` BOOLEAN NOT NULL DEFAULT false,
+    `CreatedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `RecipientID` INTEGER NOT NULL,
+    `SenderID` INTEGER NOT NULL,
+    `ContentID` INTEGER NULL,
+
+    PRIMARY KEY (`NotificationID`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Room` (
+    `RoomID` INTEGER NOT NULL AUTO_INCREMENT,
+    `Name` VARCHAR(255) NULL,
+    `PictureURL` VARCHAR(255) NULL,
+    `Type` VARCHAR(255) NOT NULL,
+    `CreatedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `UpdatedAt` DATETIME(3) NOT NULL,
+
+    PRIMARY KEY (`RoomID`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Participant` (
+    `ParticipantID` INTEGER NOT NULL AUTO_INCREMENT,
+    `UserID` INTEGER NOT NULL,
+    `RoomID` INTEGER NOT NULL,
+    `Role` VARCHAR(255) NOT NULL DEFAULT 'MEMBER',
+    `JoinedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    PRIMARY KEY (`ParticipantID`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Message` (
+    `MessageID` INTEGER NOT NULL AUTO_INCREMENT,
+    `RoomID` INTEGER NOT NULL,
+    `ContentID` INTEGER NULL,
+    `Text` TEXT NULL,
+    `MediaURL` VARCHAR(255) NULL,
+    `MediaType` VARCHAR(255) NULL,
+    `SenderID` INTEGER NOT NULL,
+    `SenderName` VARCHAR(255) NULL,
+    `SenderProfile` VARCHAR(255) NOT NULL,
+    `CreatedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    PRIMARY KEY (`MessageID`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `CommunityGroup` (
+    `ID` INTEGER NOT NULL AUTO_INCREMENT,
+    `CommunityRoomID` INTEGER NOT NULL,
+    `RoomID` INTEGER NOT NULL,
+    `CreatedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    PRIMARY KEY (`ID`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- AddForeignKey
+ALTER TABLE `Participant` ADD CONSTRAINT `Participant_UserID_fkey` FOREIGN KEY (`UserID`) REFERENCES `User`(`UserID`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Participant` ADD CONSTRAINT `Participant_RoomID_fkey` FOREIGN KEY (`RoomID`) REFERENCES `Room`(`RoomID`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `Message` ADD CONSTRAINT `Message_RoomID_fkey` FOREIGN KEY (`RoomID`) REFERENCES `Room`(`RoomID`) ON DELETE RESTRICT ON UPDATE CASCADE;

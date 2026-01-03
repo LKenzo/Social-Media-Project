@@ -15,6 +15,25 @@ function App() {
     .then(res=>res.json())
     .then(result => setMsg(result.x))
     .catch(err=> console.error(err));
+
+    const token = localStorage.getItem("accessToken")
+    if(!token) return
+
+    const notifEvent = new EventSource(`http://localhost:3000/notifcation/stream?token=${token}`)
+
+    notifEvent.onmessage = (event) => {
+      const notifData = JSON.parse(event.data)
+      alert(`${notifData.message}`) //belum buat fitur toast
+    }
+
+    notifEvent.onerror = () => {
+      console.error("error trying to fetch notif message")
+      notifEvent.close()
+    }
+
+    return () => {
+      notifEvent.close()
+    }
   }, [])
 
   return(

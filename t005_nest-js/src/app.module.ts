@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { SearchModule } from './search/search.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
+import { NotificationModule } from './notification/notification.module';
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { join } from 'path';
       rootPath: join(process.cwd(), 'uploads'),
       serveRoot: '/uploads'
     }),
-    UsersModule, ContentsModule, AuthModule, SearchModule
+    UsersModule, ContentsModule, AuthModule, SearchModule, NotificationModule
   ],
   controllers: [AppController],
   providers: [AppService],

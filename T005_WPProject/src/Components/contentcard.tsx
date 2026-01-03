@@ -1,6 +1,8 @@
 import { Heart, MapPin, MessageCircle} from 'react-feather'
 import styles from './contentcard.module.css'
 import type { contentCardData } from '../types/content'
+import { useState } from 'react'
+import ContentModal from './contentModal'
 
 
 interface ContentProps {
@@ -8,8 +10,12 @@ interface ContentProps {
 }
 
 const ContentCard = ({data}: ContentProps) => {
+
+    const [isOpen, setIsOpen] = useState(false);
+
     return (
-        <div className={styles.cardContainer}>
+        <>
+        <div className={styles.cardContainer} onClick={() => setIsOpen(true)}>
             {data.type !== 'text' && (
                 <div className={styles.thumbnail}>
                     <div className={styles.typeContent}>
@@ -65,6 +71,10 @@ const ContentCard = ({data}: ContentProps) => {
                 </div>
             </div>
         </div>
+        {isOpen && (
+            <ContentModal open={isOpen} onClose={() => setIsOpen(false)} contentData = {data}/>
+        )}
+        </>
     )
 }
 

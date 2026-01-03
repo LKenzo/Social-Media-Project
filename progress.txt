@@ -60,12 +60,17 @@
 - Mengaplikasikan debounce pada frontend SearchPage (belum dicoba)
 - Membuat Create Content backend (Menggunakan Multer)
 
-11:50 PM 1/1/2025
+11:50 PM 1/1/2026
 - Membuat Profile page untuk frontend
 - Membuat Profile terupdate di seluruh fitur melalui settings
 - Membuat content agar dapat dibuat (Create Content)
 
-11:50 PM 1/2/2025
+11:50 PM 1/2/2026
 - Menampilkan content yang telah dibuat di frontend
 - Menampilkan content yang telah disearch pada frontend
 - Menampilkan content yang telah dibuat oleh usernya sendiri (Profile)
+
+10:47 PM 1/3/2026
+- Membuat content agar dapat diinteract
+- Menambahkan model (table) pada prisma
+- Membuat SSE untuk Notification (Belum selesai)
