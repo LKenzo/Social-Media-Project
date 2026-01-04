@@ -28,7 +28,7 @@ const router = createBrowserRouter([
             Component: SearchPage
         },
         {
-            path: '/profile',
+            path: '/profile/:username',
             Component: profilePage
         }
     ]

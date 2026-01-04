@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, UseInterceptors, UploadedFile, Req, UploadedFiles } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, UseInterceptors, UploadedFile, Req, UploadedFiles, Query } from '@nestjs/common';
 import { ContentsService } from './contents.service';
 import { CreateContentDto } from './dto/create-content.dto';
 import { AuthGuard } from '@nestjs/passport';
@@ -37,10 +37,22 @@ export class ContentsController {
     return this.contentsService.create(dto, files, userID)
   }
 
+  // @Get(':AreaID')
+  // // @UseGuards(AuthGuard('jwt'))
+  // getContent(@Param('AreaID') AreaID:number) {
+  //   return this.contentsService.findAllByArea(+AreaID)
+  // }
+
   @Get()
   @UseGuards(AuthGuard('jwt'))
-  getContent() {
-    return this.contentsService.findAll()
+  getContent(@Req() req) {
+    return this.contentsService.findAllByArea(req.user.areaID) 
+  }
+
+  @Get('otherpost')
+  @UseGuards(AuthGuard('jwt'))
+  getOtherUserContent(@Query('userID') userID: number) {
+    return this.contentsService.findId(userID)
   }
 
   @Get('posted')

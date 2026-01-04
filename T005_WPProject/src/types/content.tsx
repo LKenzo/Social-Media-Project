@@ -17,6 +17,7 @@ export type contentResponse = {
     Likes: number
     comments: number
     pins: number
+    views: number
 }
 
 export type contentCardData = {
@@ -30,4 +31,5 @@ export type contentCardData = {
     likes: number
     comments: number
     pins: number
+    views: number
 }

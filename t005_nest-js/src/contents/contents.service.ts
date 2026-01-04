@@ -47,8 +47,11 @@ export class ContentsService {
     })
   }
 
-  async findAll() { //Belum tambahain private feature
+  async findAllByArea(areaID: number) { //Belum tambahain private feature
     return await this.prisma.content.findMany({
+      where: {
+        AreaID: areaID
+      },
       orderBy: {
         PublishedAt: 'desc'
       },

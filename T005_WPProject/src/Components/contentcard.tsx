@@ -17,17 +17,17 @@ const ContentCard = ({data}: ContentProps) => {
         <>
         <div className={styles.cardContainer} onClick={() => setIsOpen(true)}>
             {data.type !== 'text' && (
-                <div className={styles.thumbnail}>
+                <div className={styles.thumbnailWrapper}>
                     <div className={styles.typeContent}>
                         {data.type === "video" ? "video" : "image"}
                     </div>
                     {data.type === 'video' ? (
                         <div className={styles.videoWrapper}>
-                            <video src={data.mediaURL}></video>
+                            <video src={data.thumbnailURL} className={styles.thumbnail}></video>
                         </div>
                     ) : (
                         <div className={styles.imageWrapper}>
-                            <img src={data.mediaURL} alt="gambar :D" />      
+                            <img src={data.thumbnailURL} className={styles.thumbnail} alt="gambar :D" />      
                         </div>
                     )}
                 </div>

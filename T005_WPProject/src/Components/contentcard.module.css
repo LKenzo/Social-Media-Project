@@ -18,12 +18,16 @@ html {
     scale: 110%;
 }
 
-.thumbnail {
+.thumbnailWrapper {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 300px;
     max-height: 400px
+}
+
+.thumbnail {
+    object-fit: cover;
 }
 
 .details {

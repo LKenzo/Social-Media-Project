@@ -17,7 +17,8 @@ const mapContent = (item: contentResponse): contentCardData => {
         caption: item.Description,
         likes: item.Likes,
         comments: item.comments,
-        pins: item.pins
+        pins: item.pins,
+        views: item.views
     }
 }
 

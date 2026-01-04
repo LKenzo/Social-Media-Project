@@ -32,12 +32,17 @@ export class UsersService {
   }
 
 async findUser(username: string, areaId: number) {
-  return this.prisma.user.findFirst({
+  const user = await this.prisma.user.findFirst({
     where: {
       Username: username,
       AreaID: areaId, 
     },
   });
+
+  if(!user) {
+    return null
+  }
+  return user
 }
 
   async findAll() {

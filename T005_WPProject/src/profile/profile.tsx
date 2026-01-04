@@ -4,6 +4,7 @@ import styles from "./profile.module.css"
 import axios from "axios"
 import type { contentResponse } from "../types/content"
 import mapContent from "../utils/contentMapper"
+import { useParams } from "react-router"
 
 // const feedDummy = [
 //     {
@@ -75,6 +76,7 @@ import mapContent from "../utils/contentMapper"
 // ]
 
 const profilePage = () => {
+    const {username : paramUsername} = useParams()
     const [profile, setProfile] = useState("")
     const [username, setUsername] = useState("")
     const [bio, setBio] = useState("")
@@ -96,18 +98,47 @@ const profilePage = () => {
                 })
     
                 const user = backend.data
-                setUsername(user.Username)
-                setBio(user.Description)
+
+                if(user.Username === paramUsername) {
+                    setUsername(user.Username)
+                    setBio(user.Description)
+        
+                    if(user.ProfilePicture) {
+                        setProfile(`http://localhost:3000/uploads/${user.ProfilePicture}`)
+                    }
     
-                if(user.ProfilePicture) {
-                    setProfile(`http://localhost:3000/uploads/${user.ProfilePicture}`)
+                    const contentRes = await axios.get("http://localhost:3000/contents/posted", {
+                        headers: {Authorization: `Bearer ${token}`}
+                    })
+    
+                    setMyContents(contentRes.data)
                 }
+                else {
+                    const otherBackend = await axios.get(`http://localhost:3000/users/search`, {
+                        headers: {Authorization: `Bearer ${token}`},
+                        params: {
+                            username: paramUsername,
+                            areaId: user.AreaID
+                        }
+                    })
 
-                const contentRes = await axios.get("http://localhost:3000/contents/posted", {
-                    headers: {Authorization: `Bearer ${token}`}
-                })
+                    const otherUser = otherBackend.data
+                    setUsername(otherUser.Username)
+                    setBio(otherUser.Description)
 
-                setMyContents(contentRes.data)
+                    if(otherUser.ProfilePicture) {
+                        setProfile(`http://localhost:3000/uploads/${otherUser.ProfilePicture}`)
+                    }
+    
+                    const contentRes = await axios.get("http://localhost:3000/contents/otherpost", {
+                        headers: {Authorization: `Bearer ${token}`},
+                        params: {
+                            userID: otherUser.UserID
+                        }
+                    })
+    
+                    setMyContents(contentRes.data)
+                }
             }
             catch(error) {
                 console.error(error)

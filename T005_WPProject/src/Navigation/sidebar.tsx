@@ -45,7 +45,7 @@ const sidebar = () => {
         <>
         <div className={styles.sidebarContainer}>
             <div className={styles.profileContainer}>
-                <button className={styles.profileButton} onClick={() => navigateTo('profile')}>
+                <button className={styles.profileButton} onClick={() => navigateTo(`profile/${username}`)}>
                     <img className={styles.profilePic} src={profile || "https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png"} alt="" />
                 </button>
                 <p className={styles.username}>{username}</p>
