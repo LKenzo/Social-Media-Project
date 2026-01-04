@@ -79,3 +79,6 @@
 - Membuat agar dapat melihat profile user lain (lewat content feedpage)
 - Membenarkan Content Area (content hanya akan diperlihatkan apabila berada di area yang sesuai)
 - Membenarkan contentcCard agar menjadi sesuai (Sudah bisa video juga)
+
+10:03 PM 1/5/2026
+- Proses pembuatan fitur chat di backend (Tidak selesai karena error)

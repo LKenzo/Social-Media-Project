@@ -135,6 +135,7 @@ model Message {
   MediaURL String? @db.VarChar(255) 
   MediaType String? @db.VarChar(255) 
   
+  RecieverID Int
   SenderID Int
   SenderName String? @db.VarChar(255) 
   SenderProfile String @db.VarChar(255)
